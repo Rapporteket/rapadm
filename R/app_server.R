@@ -74,7 +74,7 @@ app_server <- function(input, output, session) {
   # Usestats
   log <- shiny::reactive({
     rapbase::readLog(type = input$type, name = "") |>
-      rapbase::logFormat()
+      rapbase:::logFormat()
   })
 
   output$download <- shiny::downloadHandler(
