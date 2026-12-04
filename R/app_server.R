@@ -136,24 +136,16 @@ app_server <- function(input, output, session) {
     shiny::req(input$fpackage, input$ftype, input$fowner, input$forganization)
     far <- reactiveAutoReport()
     if (input$fpackage != "no filter") {
-      far <- rapbase::filterAutoRep(
-        far,
-        "package",
-        input$fpackage
-      )
+      far <- dplyr::filter(far, .data$package == input$fpackage)
     }
     if (input$ftype != "no filter") {
-      far <- rapbase::filterAutoRep(far, "type", input$ftype)
+      far <- dplyr::filter(far, .data$type == input$ftype)
     }
     if (input$fowner != "no filter") {
-      far <- rapbase::filterAutoRep(far, "owner", input$fowner)
+      far <- dplyr::filter(far, .data$owner == input$fowner)
     }
     if (input$forganization != "no filter") {
-      far <- rapbase::filterAutoRep(
-        far,
-        "organization",
-        input$forganization
-      )
+      far <- dplyr::filter(far, .data$organization == input$forganization)
     }
     far
   })
