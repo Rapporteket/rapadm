@@ -12,9 +12,6 @@ permissions:
   contents: read
   packages: read
 
-permissions:
-  contents: read
-
 jobs:
   lint:
     uses: rapporteket/.github/.github/workflows/lint.yml@v1
