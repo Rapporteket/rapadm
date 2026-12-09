@@ -9,6 +9,8 @@
 
 app_server <- function(input, output, session) {
   rapbase::logShinyInputChanges(input)
+  # Get internal function from rapbase
+  logFormat <- utils::getFromNamespace("logFormat", "rapbase")
 
   user <- rapbase::navbarWidgetServer2(
     "rapadm-widget",
@@ -74,7 +76,7 @@ app_server <- function(input, output, session) {
   # Usestats
   log <- shiny::reactive({
     rapbase::readLog(type = input$type, name = "") |>
-      rapbase::logFormat()
+      logFormat()
   })
 
   output$download <- shiny::downloadHandler(
