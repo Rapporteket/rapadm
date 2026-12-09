@@ -9,6 +9,10 @@ on:
   schedule:
     - cron: '0 20 * * 6' # run every Saturday at 20
 
+permissions:
+  contents: read
+  packages: read
+
 jobs:
   push_to_registries:
     uses: rapporteket/.github/.github/workflows/docker.yml@v1
