@@ -11,6 +11,10 @@ app_server <- function(input, output, session) {
   rapbase::logShinyInputChanges(input)
   # Get internal function from rapbase
   logFormat <- utils::getFromNamespace("logFormat", "rapbase")
+  readAutoReportData <- utils::getFromNamespace("readAutoReportData", "rapbase")
+  filterAutoRep <- utils::getFromNamespace("filterAutoRep", "rapbase")
+  deleteAutoReport <- utils::getFromNamespace("deleteAutoReport", "rapbase")
+  findNextRunDate <- utils::getFromNamespace("findNextRunDate", "rapbase")
 
   user <- rapbase::navbarWidgetServer2(
     "rapadm-widget",
@@ -124,11 +128,11 @@ app_server <- function(input, output, session) {
   })
 
   # Static list of all autoreports, used to populate filter dropdowns
-  staticAutoReport <- rapbase::readAutoReportData()
+  staticAutoReport <- readAutoReportData()
 
   # Reactive autoreport data, updated when an autoreport is deleted
   reactiveAutoReport <- shiny::reactive({
-    rapbase::readAutoReportData() |>
+    readAutoReportData() |>
       dplyr::select(-"runDayOfYear")
   }) |>
     shiny::bindEvent(input$del_button, ignoreNULL = FALSE, ignoreInit = FALSE)
@@ -138,20 +142,20 @@ app_server <- function(input, output, session) {
     shiny::req(input$fpackage, input$ftype, input$fowner, input$forganization)
     far <- reactiveAutoReport()
     if (input$fpackage != "no filter") {
-      far <- rapbase::filterAutoRep(
+      far <- filterAutoRep(
         far,
         "package",
         input$fpackage
       )
     }
     if (input$ftype != "no filter") {
-      far <- rapbase::filterAutoRep(far, "type", input$ftype)
+      far <- filterAutoRep(far, "type", input$ftype)
     }
     if (input$fowner != "no filter") {
-      far <- rapbase::filterAutoRep(far, "owner", input$fowner)
+      far <- filterAutoRep(far, "owner", input$fowner)
     }
     if (input$forganization != "no filter") {
-      far <- rapbase::filterAutoRep(
+      far <- filterAutoRep(
         far,
         "organization",
         input$forganization
@@ -198,7 +202,7 @@ app_server <- function(input, output, session) {
 
   shiny::observeEvent(input$del_button, {
     repId <- strsplit(input$del_button, "__")[[1]][2]
-    rapbase::deleteAutoReport(repId)
+    deleteAutoReport(repId)
   })
 
   output$autoReportTable <- shiny::renderUI({
@@ -226,7 +230,7 @@ app_server <- function(input, output, session) {
     dateFormat <- "%A %e. %B %Y"
     l <- list()
     for (i in seq_len(nrow(autoRep))) {
-      nextDate <- rapbase::findNextRunDate(
+      nextDate <- findNextRunDate(
         runDayOfYear = NULL,
         startDate = autoRep[i, ]$startDate,
         terminateDate = autoRep[i, ]$terminateDate,
