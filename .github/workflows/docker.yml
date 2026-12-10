@@ -10,8 +10,10 @@ on:
     - cron: '0 5 * * 0' # run every Sunday at 5
 
 jobs:
-  push_to_registries:
+  docker:
+    permissions:
+      contents: read
+      packages: write
     uses: rapporteket/.github/.github/workflows/docker.yml@v1
-    secrets:
-      DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
-      DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+    with:
+      registry: ghcr.io
