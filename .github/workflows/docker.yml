@@ -7,7 +7,7 @@ on:
   pull_request:
     branches: [ "main" ]
   schedule:
-    - cron: '0 20 * * 6' # run every Saturday at 20
+    - cron: '0 5 * * 0' # run every Sunday at 5
 
 permissions:
   contents: read
