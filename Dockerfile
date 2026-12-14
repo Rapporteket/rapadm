@@ -4,7 +4,7 @@ WORKDIR /app/R
 
 RUN --mount=type=secret,id=github_pat,env=GITHUB_PAT \
     --mount=type=bind,source=.,target=/app/R/pkg \
-    R -e "remotes::install_local(path = './pkg', upgrade = 'never')" && \
+    installr -d local::/app/R/pkg && \
     R -e "library(rapadm)"
 
 EXPOSE 3838
